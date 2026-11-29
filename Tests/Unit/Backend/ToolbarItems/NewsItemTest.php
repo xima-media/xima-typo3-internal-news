@@ -66,16 +66,16 @@ final class NewsItemTest extends TestCase
         $parameters = $constructor->getParameters();
         self::assertCount(2, $parameters);
 
-        self::assertEquals('newsRepository', $parameters[0]->getName());
-        self::assertEquals('newsService', $parameters[1]->getName());
+        self::assertSame('newsRepository', $parameters[0]->getName());
+        self::assertSame('newsService', $parameters[1]->getName());
 
         $paramType = $parameters[0]->getType();
         self::assertInstanceOf(ReflectionNamedType::class, $paramType);
-        self::assertEquals(NewsRepository::class, $paramType->getName());
+        self::assertSame(NewsRepository::class, $paramType->getName());
 
         $paramType2 = $parameters[1]->getType();
         self::assertInstanceOf(ReflectionNamedType::class, $paramType2);
-        self::assertEquals(NewsService::class, $paramType2->getName());
+        self::assertSame(NewsService::class, $paramType2->getName());
     }
 
     #[Test]
@@ -99,7 +99,7 @@ final class NewsItemTest extends TestCase
     {
         $result = $this->subject->getIndex();
 
-        self::assertEquals(50, $result);
+        self::assertSame(50, $result);
     }
 
     #[Test]
@@ -119,37 +119,37 @@ final class NewsItemTest extends TestCase
         $checkAccess = $reflection->getMethod('checkAccess');
         $returnType = $checkAccess->getReturnType();
         self::assertInstanceOf(ReflectionNamedType::class, $returnType);
-        self::assertEquals('bool', $returnType->getName());
+        self::assertSame('bool', $returnType->getName());
 
         // getItem
         $getItem = $reflection->getMethod('getItem');
         $returnType = $getItem->getReturnType();
         self::assertInstanceOf(ReflectionNamedType::class, $returnType);
-        self::assertEquals('string', $returnType->getName());
+        self::assertSame('string', $returnType->getName());
 
         // hasDropDown
         $hasDropDown = $reflection->getMethod('hasDropDown');
         $returnType = $hasDropDown->getReturnType();
         self::assertInstanceOf(ReflectionNamedType::class, $returnType);
-        self::assertEquals('bool', $returnType->getName());
+        self::assertSame('bool', $returnType->getName());
 
         // getDropDown
         $getDropDown = $reflection->getMethod('getDropDown');
         $returnType = $getDropDown->getReturnType();
         self::assertInstanceOf(ReflectionNamedType::class, $returnType);
-        self::assertEquals('string', $returnType->getName());
+        self::assertSame('string', $returnType->getName());
 
         // getAdditionalAttributes
         $getAdditionalAttributes = $reflection->getMethod('getAdditionalAttributes');
         $returnType = $getAdditionalAttributes->getReturnType();
         self::assertInstanceOf(ReflectionNamedType::class, $returnType);
-        self::assertEquals('array', $returnType->getName());
+        self::assertSame('array', $returnType->getName());
 
         // getIndex
         $getIndex = $reflection->getMethod('getIndex');
         $returnType = $getIndex->getReturnType();
         self::assertInstanceOf(ReflectionNamedType::class, $returnType);
-        self::assertEquals('int', $returnType->getName());
+        self::assertSame('int', $returnType->getName());
     }
 
     #[Test]
@@ -185,7 +185,7 @@ final class NewsItemTest extends TestCase
 
         $propertyType = $property->getType();
         self::assertInstanceOf(ReflectionNamedType::class, $propertyType);
-        self::assertEquals('array', $propertyType->getName());
+        self::assertSame('array', $propertyType->getName());
     }
 
     #[Test]
@@ -193,8 +193,8 @@ final class NewsItemTest extends TestCase
     {
         $reflection = new ReflectionClass(NewsItem::class);
 
-        self::assertEquals('Xima\XimaTypo3InternalNews\Backend\ToolbarItems', $reflection->getNamespaceName());
-        self::assertEquals('NewsItem', $reflection->getShortName());
+        self::assertSame('Xima\XimaTypo3InternalNews\Backend\ToolbarItems', $reflection->getNamespaceName());
+        self::assertSame('NewsItem', $reflection->getShortName());
     }
 
     #[Test]

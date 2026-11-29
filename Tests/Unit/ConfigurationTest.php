@@ -29,13 +29,13 @@ final class ConfigurationTest extends TestCase
     #[Test]
     public function extensionKeyIsCorrect(): void
     {
-        self::assertEquals('xima_typo3_internal_news', Configuration::EXT_KEY);
+        self::assertSame('xima_typo3_internal_news', Configuration::EXT_KEY);
     }
 
     #[Test]
     public function extensionNameIsCorrect(): void
     {
-        self::assertEquals('XimaTypo3InternalNews', Configuration::EXT_NAME);
+        self::assertSame('XimaTypo3InternalNews', Configuration::EXT_NAME);
     }
 
     #[Test]

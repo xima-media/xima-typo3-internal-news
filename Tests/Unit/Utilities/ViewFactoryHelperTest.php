@@ -54,9 +54,9 @@ final class ViewFactoryHelperTest extends TestCase
         // Check parameter types
         $parameters = $reflection->getParameters();
         self::assertCount(3, $parameters);
-        self::assertEquals('template', $parameters[0]->getName());
-        self::assertEquals('values', $parameters[1]->getName());
-        self::assertEquals('request', $parameters[2]->getName());
+        self::assertSame('template', $parameters[0]->getName());
+        self::assertSame('values', $parameters[1]->getName());
+        self::assertSame('request', $parameters[2]->getName());
         self::assertTrue($parameters[2]->allowsNull());
     }
 
@@ -68,7 +68,7 @@ final class ViewFactoryHelperTest extends TestCase
 
         self::assertNotNull($returnType);
         self::assertInstanceOf(ReflectionNamedType::class, $returnType);
-        self::assertEquals('string', $returnType->getName());
+        self::assertSame('string', $returnType->getName());
     }
 
     #[Test]
@@ -78,7 +78,7 @@ final class ViewFactoryHelperTest extends TestCase
         $publicMethods = $reflection->getMethods(ReflectionMethod::IS_PUBLIC);
 
         self::assertCount(1, $publicMethods);
-        self::assertEquals('renderView', $publicMethods[0]->getName());
+        self::assertSame('renderView', $publicMethods[0]->getName());
     }
 
     #[Test]
@@ -90,7 +90,7 @@ final class ViewFactoryHelperTest extends TestCase
 
         self::assertTrue($templateParam->hasType());
         self::assertInstanceOf(ReflectionNamedType::class, $paramType);
-        self::assertEquals('string', $paramType->getName());
+        self::assertSame('string', $paramType->getName());
     }
 
     #[Test]
@@ -102,7 +102,7 @@ final class ViewFactoryHelperTest extends TestCase
 
         self::assertTrue($valuesParam->hasType());
         self::assertInstanceOf(ReflectionNamedType::class, $paramType);
-        self::assertEquals('array', $paramType->getName());
+        self::assertSame('array', $paramType->getName());
     }
 
     #[Test]
@@ -115,6 +115,6 @@ final class ViewFactoryHelperTest extends TestCase
         self::assertTrue($requestParam->hasType());
         self::assertTrue($requestParam->allowsNull());
         self::assertInstanceOf(ReflectionNamedType::class, $paramType);
-        self::assertEquals(ServerRequestInterface::class, $paramType->getName());
+        self::assertSame(ServerRequestInterface::class, $paramType->getName());
     }
 }

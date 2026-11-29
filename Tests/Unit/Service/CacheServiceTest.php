@@ -59,7 +59,7 @@ final class CacheServiceTest extends TestCase
 
         $result = $this->subject->generateCacheIdentifier([1, 2, 3]);
 
-        self::assertEquals('xima_typo3_internal_news--all', $result);
+        self::assertSame('xima_typo3_internal_news--all', $result);
     }
 
     #[Test]
@@ -70,7 +70,7 @@ final class CacheServiceTest extends TestCase
 
         $result = $this->subject->generateCacheIdentifier($userGroups);
 
-        self::assertEquals('xima_typo3_internal_news--1_2_3', $result);
+        self::assertSame('xima_typo3_internal_news--1_2_3', $result);
     }
 
     #[Test]
@@ -80,7 +80,7 @@ final class CacheServiceTest extends TestCase
 
         $result = $this->subject->generateCacheIdentifier([]);
 
-        self::assertEquals('xima_typo3_internal_news--', $result);
+        self::assertSame('xima_typo3_internal_news--', $result);
     }
 
     #[Test]

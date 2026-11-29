@@ -128,22 +128,22 @@ final class DateControllerTest extends TestCase
         self::assertCount(3, $parameters);
 
         // Check first parameter (NewsRepository)
-        self::assertEquals('newsRepository', $parameters[0]->getName());
+        self::assertSame('newsRepository', $parameters[0]->getName());
         $firstParamType = $parameters[0]->getType();
         self::assertInstanceOf(ReflectionNamedType::class, $firstParamType);
-        self::assertEquals(NewsRepository::class, $firstParamType->getName());
+        self::assertSame(NewsRepository::class, $firstParamType->getName());
 
         // Check second parameter (ExtensionConfiguration)
-        self::assertEquals('extensionConfiguration', $parameters[1]->getName());
+        self::assertSame('extensionConfiguration', $parameters[1]->getName());
         $secondParamType = $parameters[1]->getType();
         self::assertInstanceOf(ReflectionNamedType::class, $secondParamType);
-        self::assertEquals(ExtensionConfiguration::class, $secondParamType->getName());
+        self::assertSame(ExtensionConfiguration::class, $secondParamType->getName());
 
         // Check third parameter (DateService)
-        self::assertEquals('dateService', $parameters[2]->getName());
+        self::assertSame('dateService', $parameters[2]->getName());
         $thirdParamType = $parameters[2]->getType();
         self::assertInstanceOf(ReflectionNamedType::class, $thirdParamType);
-        self::assertEquals(DateService::class, $thirdParamType->getName());
+        self::assertSame(DateService::class, $thirdParamType->getName());
     }
 
     #[Test]
@@ -159,7 +159,7 @@ final class DateControllerTest extends TestCase
         // Check return type
         $returnType = $method->getReturnType();
         self::assertInstanceOf(ReflectionNamedType::class, $returnType);
-        self::assertEquals(\Psr\Http\Message\ResponseInterface::class, $returnType->getName());
+        self::assertSame(\Psr\Http\Message\ResponseInterface::class, $returnType->getName());
     }
 
     #[Test]
@@ -175,7 +175,7 @@ final class DateControllerTest extends TestCase
         // Check return type
         $returnType = $method->getReturnType();
         self::assertInstanceOf(ReflectionNamedType::class, $returnType);
-        self::assertEquals(\Psr\Http\Message\ResponseInterface::class, $returnType->getName());
+        self::assertSame(\Psr\Http\Message\ResponseInterface::class, $returnType->getName());
     }
 
     #[Test]
@@ -191,7 +191,7 @@ final class DateControllerTest extends TestCase
         // Check property type
         $propertyType = $property->getType();
         self::assertInstanceOf(ReflectionNamedType::class, $propertyType);
-        self::assertEquals('array', $propertyType->getName());
+        self::assertSame('array', $propertyType->getName());
     }
 
     #[Test]
@@ -199,8 +199,8 @@ final class DateControllerTest extends TestCase
     {
         $reflection = new ReflectionClass(DateController::class);
 
-        self::assertEquals('Xima\XimaTypo3InternalNews\Controller', $reflection->getNamespaceName());
-        self::assertEquals('DateController', $reflection->getShortName());
+        self::assertSame('Xima\XimaTypo3InternalNews\Controller', $reflection->getNamespaceName());
+        self::assertSame('DateController', $reflection->getShortName());
     }
 
     #[Test]

@@ -41,7 +41,7 @@ final class DateRepositoryTest extends TestCase
         $parentClass = $reflection->getParentClass();
 
         self::assertNotFalse($parentClass);
-        self::assertEquals(\TYPO3\CMS\Extbase\Persistence\Repository::class, $parentClass->getName());
+        self::assertSame(\TYPO3\CMS\Extbase\Persistence\Repository::class, $parentClass->getName());
     }
 
     #[Test]
@@ -49,8 +49,8 @@ final class DateRepositoryTest extends TestCase
     {
         $reflection = new ReflectionClass(DateRepository::class);
 
-        self::assertEquals('Xima\XimaTypo3InternalNews\Domain\Repository', $reflection->getNamespaceName());
-        self::assertEquals('DateRepository', $reflection->getShortName());
+        self::assertSame('Xima\XimaTypo3InternalNews\Domain\Repository', $reflection->getNamespaceName());
+        self::assertSame('DateRepository', $reflection->getShortName());
     }
 
     #[Test]
