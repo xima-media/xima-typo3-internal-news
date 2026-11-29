@@ -78,11 +78,11 @@ final class InternalNewsWidgetTest extends TestCase
         self::assertCount(5, $parameters);
 
         // Check parameter names and types
-        self::assertEquals('configuration', $parameters[0]->getName());
-        self::assertEquals('dataProvider', $parameters[1]->getName());
-        self::assertEquals('buttonProvider', $parameters[2]->getName());
-        self::assertEquals('buttons', $parameters[3]->getName());
-        self::assertEquals('options', $parameters[4]->getName());
+        self::assertSame('configuration', $parameters[0]->getName());
+        self::assertSame('dataProvider', $parameters[1]->getName());
+        self::assertSame('buttonProvider', $parameters[2]->getName());
+        self::assertSame('buttons', $parameters[3]->getName());
+        self::assertSame('options', $parameters[4]->getName());
 
         // Check nullable parameters
         self::assertTrue($parameters[2]->allowsNull()); // buttonProvider
@@ -102,7 +102,7 @@ final class InternalNewsWidgetTest extends TestCase
 
         $returnType = $method->getReturnType();
         self::assertInstanceOf(ReflectionNamedType::class, $returnType);
-        self::assertEquals('string', $returnType->getName());
+        self::assertSame('string', $returnType->getName());
     }
 
     #[Test]
@@ -110,7 +110,7 @@ final class InternalNewsWidgetTest extends TestCase
     {
         $options = $this->subject->getOptions();
 
-        self::assertEquals(['option1' => 'value1'], $options);
+        self::assertSame(['option1' => 'value1'], $options);
     }
 
     #[Test]
@@ -119,7 +119,7 @@ final class InternalNewsWidgetTest extends TestCase
         $cssFiles = $this->subject->getCssFiles();
 
         self::assertCount(1, $cssFiles);
-        self::assertEquals('EXT:xima_typo3_internal_news/Resources/Public/Stylesheets/Backend.css', $cssFiles[0]);
+        self::assertSame('EXT:xima_typo3_internal_news/Resources/Public/Stylesheets/Backend.css', $cssFiles[0]);
     }
 
     #[Test]
@@ -135,8 +135,8 @@ final class InternalNewsWidgetTest extends TestCase
     {
         $reflection = new ReflectionClass(InternalNewsWidget::class);
 
-        self::assertEquals('Xima\XimaTypo3InternalNews\Widgets', $reflection->getNamespaceName());
-        self::assertEquals('InternalNewsWidget', $reflection->getShortName());
+        self::assertSame('Xima\XimaTypo3InternalNews\Widgets', $reflection->getNamespaceName());
+        self::assertSame('InternalNewsWidget', $reflection->getShortName());
     }
 
     #[Test]

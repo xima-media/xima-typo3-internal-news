@@ -137,13 +137,13 @@ final class BackendUserHelperTest extends TestCase
         $parameters = $reflection->getParameters();
 
         self::assertCount(2, $parameters);
-        self::assertEquals('moduleName', $parameters[0]->getName());
-        self::assertEquals('value', $parameters[1]->getName());
+        self::assertSame('moduleName', $parameters[0]->getName());
+        self::assertSame('value', $parameters[1]->getName());
 
         // Check parameter types
         $firstParamType = $parameters[0]->getType();
         self::assertInstanceOf(ReflectionNamedType::class, $firstParamType);
-        self::assertEquals('string', $firstParamType->getName());
+        self::assertSame('string', $firstParamType->getName());
 
         // Second parameter should be mixed type
         $secondParamType = $parameters[1]->getType();
@@ -163,7 +163,7 @@ final class BackendUserHelperTest extends TestCase
         $returnType = $reflection->getReturnType();
 
         self::assertInstanceOf(ReflectionNamedType::class, $returnType);
-        self::assertEquals('bool', $returnType->getName());
+        self::assertSame('bool', $returnType->getName());
     }
 
     #[Test]

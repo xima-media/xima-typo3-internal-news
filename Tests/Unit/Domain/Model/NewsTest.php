@@ -40,13 +40,13 @@ final class NewsTest extends TestCase
         $title = 'Test News Title';
         $this->subject->setTitle($title);
 
-        self::assertEquals($title, $this->subject->getTitle());
+        self::assertSame($title, $this->subject->getTitle());
     }
 
     #[Test]
     public function titleIsEmptyByDefault(): void
     {
-        self::assertEquals('', $this->subject->getTitle());
+        self::assertSame('', $this->subject->getTitle());
     }
 
     #[Test]
@@ -55,13 +55,13 @@ final class NewsTest extends TestCase
         $description = 'Test news description';
         $this->subject->setDescription($description);
 
-        self::assertEquals($description, $this->subject->getDescription());
+        self::assertSame($description, $this->subject->getDescription());
     }
 
     #[Test]
     public function descriptionIsEmptyByDefault(): void
     {
-        self::assertEquals('', $this->subject->getDescription());
+        self::assertSame('', $this->subject->getDescription());
     }
 
     #[Test]
@@ -70,7 +70,7 @@ final class NewsTest extends TestCase
         $media = $this->createMock(FileReference::class);
         $this->subject->setMedia($media);
 
-        self::assertEquals($media, $this->subject->getMedia());
+        self::assertSame($media, $this->subject->getMedia());
     }
 
     #[Test]
@@ -104,7 +104,7 @@ final class NewsTest extends TestCase
 
         $this->subject->setDates($dates);
 
-        self::assertEquals($dates, $this->subject->getDates());
+        self::assertSame($dates, $this->subject->getDates());
         self::assertTrue($this->subject->getDates()->contains($date));
     }
 
@@ -113,7 +113,7 @@ final class NewsTest extends TestCase
     {
         $dates = $this->subject->getDates();
 
-        self::assertEquals(0, $dates->count());
+        self::assertSame(0, $dates->count());
     }
 
     #[Test]
@@ -122,7 +122,7 @@ final class NewsTest extends TestCase
         $categories = new ObjectStorage();
         $this->subject->setCategories($categories);
 
-        self::assertEquals($categories, $this->subject->getCategories());
+        self::assertSame($categories, $this->subject->getCategories());
     }
 
     #[Test]
@@ -130,7 +130,7 @@ final class NewsTest extends TestCase
     {
         $categories = $this->subject->getCategories();
 
-        self::assertEquals(0, $categories->count());
+        self::assertSame(0, $categories->count());
     }
 
     #[Test]

@@ -76,7 +76,7 @@ final class NewsRepositoryTest extends TestCase
         // Check parameters
         $parameters = $method->getParameters();
         self::assertCount(1, $parameters);
-        self::assertEquals('limit', $parameters[0]->getName());
+        self::assertSame('limit', $parameters[0]->getName());
         self::assertTrue($parameters[0]->allowsNull());
     }
 
@@ -111,11 +111,11 @@ final class NewsRepositoryTest extends TestCase
 
         $parameters = $constructor->getParameters();
         self::assertCount(1, $parameters);
-        self::assertEquals('cache', $parameters[0]->getName());
+        self::assertSame('cache', $parameters[0]->getName());
 
         $paramType = $parameters[0]->getType();
         self::assertInstanceOf(ReflectionNamedType::class, $paramType);
-        self::assertEquals(CacheService::class, $paramType->getName());
+        self::assertSame(CacheService::class, $paramType->getName());
     }
 
     #[Test]
@@ -125,7 +125,7 @@ final class NewsRepositoryTest extends TestCase
         $parentClass = $reflection->getParentClass();
 
         self::assertNotFalse($parentClass);
-        self::assertEquals(\TYPO3\CMS\Extbase\Persistence\Repository::class, $parentClass->getName());
+        self::assertSame(\TYPO3\CMS\Extbase\Persistence\Repository::class, $parentClass->getName());
     }
 
     #[Test]
@@ -133,8 +133,8 @@ final class NewsRepositoryTest extends TestCase
     {
         $reflection = new ReflectionClass(NewsRepository::class);
 
-        self::assertEquals('Xima\XimaTypo3InternalNews\Domain\Repository', $reflection->getNamespaceName());
-        self::assertEquals('NewsRepository', $reflection->getShortName());
+        self::assertSame('Xima\XimaTypo3InternalNews\Domain\Repository', $reflection->getNamespaceName());
+        self::assertSame('NewsRepository', $reflection->getShortName());
     }
 
     #[Test]

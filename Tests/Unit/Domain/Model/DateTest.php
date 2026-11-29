@@ -39,13 +39,13 @@ final class DateTest extends TestCase
         $title = 'Test Date Title';
         $this->subject->setTitle($title);
 
-        self::assertEquals($title, $this->subject->getTitle());
+        self::assertSame($title, $this->subject->getTitle());
     }
 
     #[Test]
     public function titleIsEmptyByDefault(): void
     {
-        self::assertEquals('', $this->subject->getTitle());
+        self::assertSame('', $this->subject->getTitle());
     }
 
     #[Test]
@@ -54,7 +54,7 @@ final class DateTest extends TestCase
         $date = new DateTime('2025-12-31 23:59:59');
         $this->subject->setSingleDate($date);
 
-        self::assertEquals($date, $this->subject->getSingleDate());
+        self::assertSame($date, $this->subject->getSingleDate());
     }
 
     #[Test]
@@ -69,13 +69,13 @@ final class DateTest extends TestCase
         $recurrence = 'FREQ=WEEKLY;BYDAY=MO';
         $this->subject->setRecurrence($recurrence);
 
-        self::assertEquals($recurrence, $this->subject->getRecurrence());
+        self::assertSame($recurrence, $this->subject->getRecurrence());
     }
 
     #[Test]
     public function recurrenceIsEmptyByDefault(): void
     {
-        self::assertEquals('', $this->subject->getRecurrence());
+        self::assertSame('', $this->subject->getRecurrence());
     }
 
     #[Test]
@@ -100,13 +100,13 @@ final class DateTest extends TestCase
         $type = 'single_date';
         $this->subject->setType($type);
 
-        self::assertEquals($type, $this->subject->getType());
+        self::assertSame($type, $this->subject->getType());
     }
 
     #[Test]
     public function typeIsEmptyByDefault(): void
     {
-        self::assertEquals('', $this->subject->getType());
+        self::assertSame('', $this->subject->getType());
     }
 
     #[Test]
@@ -115,13 +115,13 @@ final class DateTest extends TestCase
         $notifyType = 'warning';
         $this->subject->setNotifyType($notifyType);
 
-        self::assertEquals($notifyType, $this->subject->getNotifyType());
+        self::assertSame($notifyType, $this->subject->getNotifyType());
     }
 
     #[Test]
     public function notifyTypeIsEmptyByDefault(): void
     {
-        self::assertEquals('', $this->subject->getNotifyType());
+        self::assertSame('', $this->subject->getNotifyType());
     }
 
     #[Test]
@@ -130,12 +130,12 @@ final class DateTest extends TestCase
         $message = 'Test notification message';
         $this->subject->setNotifyMessage($message);
 
-        self::assertEquals($message, $this->subject->getNotifyMessage());
+        self::assertSame($message, $this->subject->getNotifyMessage());
     }
 
     #[Test]
     public function notifyMessageIsEmptyByDefault(): void
     {
-        self::assertEquals('', $this->subject->getNotifyMessage());
+        self::assertSame('', $this->subject->getNotifyMessage());
     }
 }
