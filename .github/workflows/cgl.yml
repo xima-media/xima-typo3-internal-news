@@ -7,4 +7,4 @@ on:
 
 jobs:
   cgl:
-    uses: konradmichalik/reusable-github-actions/.github/workflows/cgl-test.yml@21f96a9f6acbd5c07ae8895aec8194daa9cc35d5 # 1.1.0
+    uses: konradmichalik/reusable-github-actions/.github/workflows/cgl-test.yml@1ce0ff7e51a7af0c5f48741474d1c64eb5ebd2e4 # 1.3.0
