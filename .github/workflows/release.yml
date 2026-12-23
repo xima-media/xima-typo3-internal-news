@@ -6,7 +6,7 @@ on:
 
 jobs:
   ter-publish:
-    uses: konradmichalik/reusable-github-actions/.github/workflows/release-typo3.yml@b207c7a6eb8db6c385156a57cdacaaa1c7d3cd0b # 0.2.0
+    uses: konradmichalik/reusable-github-actions/.github/workflows/release-typo3.yml@394d63f6cb2a12efb5c52be1b8991164573108f9 # 1.4.0
     secrets:
       typo3-api-token: ${{ secrets.TYPO3_API_TOKEN }}
     with:
